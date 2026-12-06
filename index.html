@@ -45,4 +45,18 @@ function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=
 async function translateText(){const q=document.getElementById('sourceText').value.trim(),from=document.getElementById('from').value,to=document.getElementById('to').value,out=document.getElementById('translated');if(!q){out.value='Please enter text first.';return;}out.value='Translating…';try{const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+encodeURIComponent((from==='auto'?'en':from)+'|'+to);const r=await fetch(url);const d=await r.json();out.value=d.responseData?.translatedText||'No translation returned.';}catch(e){out.value='Translation service unavailable. Try again later.';}}
 function speakText(){const t=document.getElementById('translated').value;if(!t){document.getElementById('voiceStatus').textContent='Translate some text first.';return;}if(!('speechSynthesis'in window)){document.getElementById('voiceStatus').textContent='Speech is not supported in this browser.';return;}speechSynthesis.speak(new SpeechSynthesisUtterance(t));}
 function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('voiceStatus').textContent='Speech recognition is not supported in this browser.';return;}const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{document.getElementById('sourceText').value=e.results[0][0].transcript;openTool('translate');};rec.onerror=()=>document.getElementById('voiceStatus').textContent='Could not capture speech.';rec.start();document.getElementById('voiceStatus').textContent='Listening…';}
-</script></body></html>
+async function askAethera(){
+  const el=document.getElementById('chatText');
+  const q=el.value.trim();
+  if(!q) return alert('Pehle kuch likho');
+  el.value='Thinking...';
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
+    const d=await r.json();
+    el.value='';
+    alert(d.reply||'No reply');
+  }catch(e){ el.value=''; alert('Server error - API key check karo'); }
+}
+document.querySelectorAll('button').forEach(b=>{
+  if((b.getAttribute('onclick')||'').includes('To enable real AI')) b.onclick=askAethera;
+});</script></body></html>
