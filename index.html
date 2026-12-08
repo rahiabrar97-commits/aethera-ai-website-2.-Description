@@ -1,62 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AETHERA AI — One Platform. Infinite Possibilities.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QYVRO AI</title>
 <style>
-:root{--bg:#080b16;--panel:#11182b;--panel2:#18223a;--line:#293653;--text:#f4f6ff;--muted:#aab5ce;--accent:#a995ff;--accent2:#72d8e8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29234e 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1080px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;letter-spacing:1.5px;font-size:20px}.mark{color:var(--accent);font-size:25px}.pill{border:1px solid #3a4563;border-radius:30px;padding:6px 12px;color:#c9c1ff;font-size:12px}
-.hero{text-align:center;padding:48px 10px 28px}.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:10px 0}.grad{background:linear-gradient(90deg,#c2b5ff,#72d8e8);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:650px;margin:12px auto 22px}
-.search{max-width:760px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font:inherit;padding:8px}.btn{border:0;border-radius:12px;background:linear-gradient(110deg,#9581ff,#63cfe2);color:#0b1020;font-weight:750;padding:10px 15px;cursor:pointer}.btn.secondary{background:#273451;color:#f1efff;border:1px solid #3b496a}.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}.tool,.work{background:linear-gradient(145deg,var(--panel),#0e1425);border:1px solid var(--line);border-radius:17px;padding:18px}.tool{cursor:pointer;text-align:left;color:inherit}.tool:hover{border-color:var(--accent)}.ico{font-size:24px}.tool h3{margin:8px 0 3px}.tool p,.muted{color:var(--muted);margin:0;font-size:13px}.section-title{margin:30px 0 12px}.work{display:none;margin:18px 0}.work.active{display:block}.work h2{margin:0 0 12px}.field,select,textarea{width:100%;background:#0a1020;color:white;border:1px solid #34415f;border-radius:10px;padding:11px;font:inherit;margin:6px 0 10px}textarea{min-height:105px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.preview{max-width:100%;max-height:300px;border-radius:12px;margin-top:12px;display:none}.status{color:#bdb3ff;font-size:13px;margin-top:9px;white-space:pre-wrap}video{width:100%;max-width:440px;border-radius:12px;margin-top:10px}footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);margin-top:35px}footer strong{color:#d0c7ff}.note{font-size:12px;color:#9eabc5;margin-top:12px}
-@media(max-width:560px){.wrap{padding:16px}.hero{padding-top:34px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search .btn{flex:1}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><span class="mark">✦</span> AETHERA AI</div><span class="pill">ALL-IN-ONE AI WORKSPACE</span></header>
-<section class="hero"><span class="pill">WELCOME TO YOUR AI UNIVERSE</span><h1>One Platform.<br><span class="grad">Infinite Possibilities.</span></h1><p>Ask questions, explore images, translate text and work with your files — all from one simple workspace.</p>
-<div class="search"><input id="prompt" placeholder="Ask Aethera anything…"><button class="btn" onclick="openTool('chat')">Ask AI ↗</button></div></section>
-<h2 class="section-title">Explore AI tools</h2>
-<section class="tools">
-<button class="tool" onclick="openTool('chat')"><div class="ico">✧</div><h3>AI Chat</h3><p>Ask questions and get help. AI connection required.</p></button>
-<button class="tool" onclick="openTool('photo')"><div class="ico">▧</div><h3>Photo Upload</h3><p>Choose an image and preview it.</p></button>
-<button class="tool" onclick="openTool('camera')"><div class="ico">◉</div><h3>AI Camera</h3><p>Open your device camera with permission.</p></button>
-<button class="tool" onclick="openTool('translate')"><div class="ico">文</div><h3>Translator</h3><p>Translate text between languages.</p></button>
-<button class="tool" onclick="openTool('docs')"><div class="ico">▤</div><h3>PDF & Documents</h3><p>Select a document to upload or save locally.</p></button>
-<button class="tool" onclick="openTool('voice')"><div class="ico">♫</div><h3>Voice Tools</h3><p>Use your browser's speech recognition if supported.</p></button>
-<button class="tool" onclick="openTool('image')"><div class="ico">✿</div><h3>AI Image</h3><p>Image generation service connection required.</p></button>
-<button class="tool" onclick="openTool('video')"><div class="ico">▶</div><h3>AI Video</h3><p>Video generation service connection required.</p></button>
-</section>
-<section id="chat" class="work"><h2>✧ AI Chat</h2><textarea id="chatText" placeholder="Type your question…"></textarea><button class="btn" onclick="alert('To enable real AI answers, connect a secure server-side AI API. Never put a private API key in this page.')">Send</button><p class="note">Demo interface only. Real AI chat needs a secure backend connection.</p></section>
-<section id="photo" class="work"><h2>▧ Photo Upload</h2><input class="field" type="file" accept="image/*" onchange="previewFile(this,'photoPreview')"><img id="photoPreview" class="preview" alt="Selected photo preview"><p class="muted">Your selected image is previewed in this browser.</p></section>
-<section id="camera" class="work"><h2>◉ Camera</h2><button class="btn" onclick="startCamera()">Open camera</button> <button class="btn secondary" onclick="stopCamera()">Stop</button><div><video id="video" autoplay playsinline></video></div><p id="cameraStatus" class="status">Camera access requires your permission and a secure website (HTTPS).</p></section>
-<section id="translate" class="work"><h2>文 Translator</h2><div class="row"><select id="from"><option value="auto">Detect language</option><option value="en">English</option><option value="hi">Hindi</option><option value="ur">Urdu</option></select><select id="to"><option value="en">English</option><option value="hi" selected>Hindi</option><option value="ur">Urdu</option><option value="ar">Arabic</option></select></div><textarea id="sourceText" placeholder="Enter text to translate…"></textarea><button class="btn" onclick="translateText()">Translate</button><textarea id="translated" placeholder="Translation appears here…" readonly></textarea><p class="note">Translation uses an online third-party service; avoid entering private information.</p></section>
-<section id="docs" class="work"><h2>▤ Documents</h2><input class="field" type="file" accept=".pdf,.doc,.docx,.txt" onchange="document.getElementById('docStatus').textContent=this.files[0]?.name||''"><p id="docStatus" class="status"></p><p class="note">This prototype selects files locally. AI summarization requires a secure document-processing service.</p></section>
-<section id="voice" class="work"><h2>♫ Voice Tools</h2><button class="btn" onclick="speakText()">Read translated text aloud</button><button class="btn secondary" onclick="listen()">Speech to text</button><p id="voiceStatus" class="status">Browser voice support varies by device and language.</p></section>
-<section id="image" class="work"><h2>✿ AI Image Generator</h2><textarea placeholder="Describe the image you want…"></textarea><p class="status">Connect an image-generation API through a secure backend to activate this tool.</p></section>
-<section id="video" class="work"><h2>▶ AI Video Generator</h2><textarea placeholder="Describe your video idea…"></textarea><p class="status">Connect a video-generation provider through a secure backend to activate this tool.</p></section>
-<footer><div class="brand">✦ AETHERA AI</div><p>One Platform. Infinite Possibilities.</p><strong>Founder: ABRAR RASHID CHECHI</strong><p class="note">© 2026 AETHERA AI</p></footer>
-</main>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff;color:#111;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.logo{font-size:14px;letter-spacing:3px;font-weight:700}
+.pill{display:flex;background:#e8e8e8;border-radius:999px;padding:4px;gap:2px}
+.pill button{border:0;padding:10px 22px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;background:transparent;color:#777}
+.pill button.active{background:#fff;color:#000;box-shadow:0 1px 5px rgba(0,0,0,.15)}
+.chat-icon{width:44px;height:44px;border-radius:50%;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:20px;background:#f9f9f9}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 20px 20px;text-align:center}
+.center h1{font-size:44px;font-weight:700;line-height:1.1}
+.founder{font-size:20px;color:#999;margin-top:14px;margin-bottom:36px}
+.cards{width:100%;max-width:480px;display:flex;flex-direction:column;gap:18px}
+.card{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #e5e5e5;border-radius:20px;padding:22px 20px;box-shadow:0 8px 25px rgba(0,0,0,.08);cursor:pointer;text-align:left}
+.icon-circle{width:62px;height:62px;min-width:62px;border-radius:50%;background:#efefef;display:flex;align-items:center;justify-content:center;font-size:28px}
+.card b{font-size:24px;font-weight:500}
+.bottom{padding:16px}
+.input{display:flex;align-items:center;gap:10px;border:1px solid #e5e5e5;border-radius:999px;padding:8px;box-shadow:0 4px 15px rgba(0,0,0,.08);background:#fff}
+.plus{width:44px;height:44px;border-radius:50%;background:#e9e9e9;display:flex;align-items:center;justify-content:center;font-size:28px}
+.input input{flex:1;border:0;outline:none;font-size:18px;color:#333}
+.mic{font-size:22px;color:#666}
+.send{width:44px;height:44px;border-radius:50%;background:#2471ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;border:0;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">QYVRO AI</div>
+  <div class="pill"><button class="active">Chat</button><button>✦ Work</button></div>
+  <div class="chat-icon">💬</div>
+</div>
+<div class="center">
+  <h1>How can I help?</h1>
+  <div class="founder">Founder - Choudhary Abrar</div>
+  <div class="cards">
+    <div class="card"><div class="icon-circle">✏️</div><b>Write or edit</b></div>
+    <div class="card"><div class="icon-circle">🖼️</div><b>Create an image</b></div>
+    <div class="card"><div class="icon-circle">🎓</div><b>Learn something</b></div>
+    <div class="card"><div class="icon-circle">🌐</div><b>Translate</b></div>
+  </div>
+</div>
+<div class="bottom">
+  <div class="input">
+    <div class="plus">+</div>
+    <input placeholder="Ask anything" id="q">
+    <div class="mic">🎙️</div>
+    <button class="send" onclick="ask()">↑</button>
+  </div>
+</div>
 <script>
-let stream=null;
-function openTool(id){document.querySelectorAll('.work').forEach(x=>x.classList.remove('active'));const el=document.getElementById(id);if(el){el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'start'});}}
-function previewFile(input,id){const f=input.files?.[0];if(!f)return;const img=document.getElementById(id);img.src=URL.createObjectURL(f);img.style.display='block';}
-async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:true});document.getElementById('video').srcObject=stream;document.getElementById('cameraStatus').textContent='Camera is on. You can stop it anytime.';}catch(e){document.getElementById('cameraStatus').textContent='Camera could not open. Check permission and use the site over HTTPS.';}}
-function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}document.getElementById('video').srcObject=null;document.getElementById('cameraStatus').textContent='Camera stopped.';}
-async function translateText(){const q=document.getElementById('sourceText').value.trim(),from=document.getElementById('from').value,to=document.getElementById('to').value,out=document.getElementById('translated');if(!q){out.value='Please enter text first.';return;}out.value='Translating…';try{const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+encodeURIComponent((from==='auto'?'en':from)+'|'+to);const r=await fetch(url);const d=await r.json();out.value=d.responseData?.translatedText||'No translation returned.';}catch(e){out.value='Translation service unavailable. Try again later.';}}
-function speakText(){const t=document.getElementById('translated').value;if(!t){document.getElementById('voiceStatus').textContent='Translate some text first.';return;}if(!('speechSynthesis'in window)){document.getElementById('voiceStatus').textContent='Speech is not supported in this browser.';return;}speechSynthesis.speak(new SpeechSynthesisUtterance(t));}
-function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('voiceStatus').textContent='Speech recognition is not supported in this browser.';return;}const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{document.getElementById('sourceText').value=e.results[0][0].transcript;openTool('translate');};rec.onerror=()=>document.getElementById('voiceStatus').textContent='Could not capture speech.';rec.start();document.getElementById('voiceStatus').textContent='Listening…';}
-async function askAethera(){
-  const el=document.getElementById('chatText');
-  const q=el.value.trim();
-  if(!q) return alert('Pehle kuch likho');
-  el.value='Thinking...';
-  try{
-    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
-    const d=await r.json();
-    el.value='';
-    alert(d.reply||'No reply');
-  }catch(e){ el.value=''; alert('Server error - API key check karo'); }
-}
-document.querySelectorAll('button').forEach(b=>{
-  if((b.getAttribute('onclick')||'').includes('To enable real AI')) b.onclick=askAethera;
-});</script></body></html>
+function ask(){let v=document.getElementById('q').value; if(v) alert('QYVRO AI: '+v)}
+document.querySelectorAll('.pill button').forEach(b=>{b.onclick=()=>{document.querySelectorAll('.pill button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}})
+</script>
+</body>
+</html>
