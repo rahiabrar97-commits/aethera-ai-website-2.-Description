@@ -67,7 +67,7 @@ async function ask(){
   document.getElementById('sub').style.display='none';
   document.getElementById('cards').style.display='none';
   let chat=document.getElementById('chat');
-  chat.innerHTML+=`<div class="msg user">${v}</div>`;
+  chat.innerHTML=`<div class="msg user">${v}</div>`;
   inp.value='';
   let load=document.createElement('div'); load.className='msg ai'; load.textContent='QYVRO AI is thinking...'; chat.appendChild(load);
   try{
