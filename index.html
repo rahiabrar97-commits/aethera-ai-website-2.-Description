@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,13 +13,17 @@ body{background:#fff;color:#111;min-height:100vh;display:flex;flex-direction:col
 .pill button{border:0;padding:10px 22px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;background:transparent;color:#777}
 .pill button.active{background:#fff;color:#000;box-shadow:0 1px 5px rgba(0,0,0,.15)}
 .chat-icon{width:44px;height:44px;border-radius:50%;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:20px;background:#f9f9f9}
-.center{flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 20px 20px;text-align:center}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;padding:20px;text-align:center;overflow-y:auto}
 .center h1{font-size:44px;font-weight:700;line-height:1.1}
-.founder{font-size:20px;color:#999;margin-top:14px;margin-bottom:36px}
+.founder{font-size:20px;color:#999;margin-top:14px;margin-bottom:20px}
 .cards{width:100%;max-width:480px;display:flex;flex-direction:column;gap:18px}
 .card{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #e5e5e5;border-radius:20px;padding:22px 20px;box-shadow:0 8px 25px rgba(0,0,0,.08);cursor:pointer;text-align:left}
 .icon-circle{width:62px;height:62px;min-width:62px;border-radius:50%;background:#efefef;display:flex;align-items:center;justify-content:center;font-size:28px}
 .card b{font-size:24px;font-weight:500}
+#chat{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.msg{padding:14px 16px;border-radius:16px;font-size:16px;line-height:1.5;white-space:pre-wrap}
+.user{background:#2471ff;color:#fff;align-self:flex-end;max-width:85%}
+.ai{background:#f1f1f1;color:#111;align-self:flex-start;max-width:95%}
 .bottom{padding:16px}
 .input{display:flex;align-items:center;gap:10px;border:1px solid #e5e5e5;border-radius:999px;padding:8px;box-shadow:0 4px 15px rgba(0,0,0,.08);background:#fff}
 .plus{width:44px;height:44px;border-radius:50%;background:#e9e9e9;display:flex;align-items:center;justify-content:center;font-size:28px}
@@ -35,27 +38,49 @@ body{background:#fff;color:#111;min-height:100vh;display:flex;flex-direction:col
   <div class="pill"><button class="active">Chat</button><button>✦ Work</button></div>
   <div class="chat-icon">💬</div>
 </div>
-<div class="center">
-  <h1>How can I help?</h1>
-  <div class="founder">Founder - Choudhary Abrar</div>
-  <div class="cards">
-    <div class="card"><div class="icon-circle">✏️</div><b>Write or edit</b></div>
-    <div class="card"><div class="icon-circle">🖼️</div><b>Create an image</b></div>
-    <div class="card"><div class="icon-circle">🎓</div><b>Learn something</b></div>
-    <div class="card"><div class="icon-circle">🌐</div><b>Translate</b></div>
+<div class="center" id="main">
+  <h1 id="title">How can I help?</h1>
+  <div class="founder" id="sub">Founder - Choudhary Abrar</div>
+  <div class="cards" id="cards">
+    <div class="card" onclick="quick('Write a story for me')"><div class="icon-circle">✏️</div><b>Write or edit</b></div>
+    <div class="card" onclick="quick('Create an image idea for me')"><div class="icon-circle">🖼️</div><b>Create an image</b></div>
+    <div class="card" onclick="quick('Teach me something interesting')"><div class="icon-circle">🎓</div><b>Learn something</b></div>
+    <div class="card" onclick="quick('Translate Hello in Urdu')"><div class="icon-circle">🌐</div><b>Translate</b></div>
   </div>
+  <div id="chat"></div>
 </div>
 <div class="bottom">
   <div class="input">
     <div class="plus">+</div>
-    <input placeholder="Ask anything" id="q">
+    <input placeholder="Ask anything" id="q" onkeypress="if(event.key==='Enter')ask()">
     <div class="mic">🎙️</div>
     <button class="send" onclick="ask()">↑</button>
   </div>
 </div>
 <script>
-function ask(){let v=document.getElementById('q').value; if(v) alert('QYVRO AI: '+v)}
-document.querySelectorAll('.pill button').forEach(b=>{b.onclick=()=>{document.querySelectorAll('.pill button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}})
+const API_KEY = AQ.Ab8RN6J6m-hTrU9gzfXVYas4koc7_eQWlHcx-ncRsk5D03fv7Q
+function quick(t){document.getElementById('q').value=t;ask();}
+async function ask(){
+  let inp=document.getElementById('q');
+  let v=inp.value.trim(); if(!v) return;
+  document.getElementById('title').style.display='none';
+  document.getElementById('sub').style.display='none';
+  document.getElementById('cards').style.display='none';
+  let chat=document.getElementById('chat');
+  chat.innerHTML+=`<div class="msg user">${v}</div>`;
+  inp.value='';
+  let load=document.createElement('div'); load.className='msg ai'; load.textContent='QYVRO AI is thinking...'; chat.appendChild(load);
+  try{
+    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:v}]}]})
+    });
+    let data=await res.json();
+    let ans=data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, koi jawab nahi mila. Key check karo.';
+    load.textContent=ans;
+  }catch(e){ load.textContent='Error: '+e.message; }
+  chat.scrollTop=chat.scrollHeight;
+}
 </script>
 </body>
 </html>
