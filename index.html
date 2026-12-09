@@ -71,10 +71,11 @@ async function ask(){
   inp.value='';
   let load=document.createElement('div'); load.className='msg ai'; load.textContent='QYVRO AI is thinking...'; chat.appendChild(load);
   try{
-    let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,{
-      method:'POST',headers:{'Content-Type':'application/json'},
+   let res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+
+      method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':API_KEY},
       body:JSON.stringify({contents:[{parts:[{text:v}]}]})
-    });
+    }); 
     let data=await res.json();
     let ans=data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, koi jawab nahi mila. Key check karo.';
     load.textContent=ans;
